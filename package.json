@@ -1,0 +1,35 @@
+{
+  "name": "dsh-solo-holdem",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "一人德州 · 牌桌：黑金沙龙里的单人德州扑克，五位 AI 同桌，主牌桌与侧栏同屏。",
+  "license": "MIT",
+  "author": "xiaobo1376592 · 抖音号 31287715523",
+  "homepage": "https://github.com/xiaobo1376592/dsh-solo-holdem#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaobo1376592/dsh-solo-holdem.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xiaobo1376592/dsh-solo-holdem/issues"
+  },
+  "keywords": ["dsh", "dsh-plugin", "holdem", "poker", "game"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "screenshots", "assets", "README.md", "LICENSE", "icon.svg"],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}
